@@ -1,6 +1,32 @@
 [
   {
     "id": 0,
+    "name": "GyanBook LM - AI-Powered Research & Learning Assistant",
+    "description": "An AI-powered research and learning platform inspired by Google's NotebookLM. Users can upload PDFs, import websites, add YouTube videos, or provide text sources and chat with their content to get context-aware answers with citations. It also supports live web search, website crawling, long-term AI memory, and AI-generated summaries, flashcards, quizzes, mind maps, and reports. Built using RAG, vector search, and background processing to deliver an interactive learning experience.",
+    "live": "https://gyanbookllm.maheshkunwar.dev/",
+    "repo": "https://github.com/Mahesh0426/GyanBook_LM",
+    "tech": [
+      "Next.js",
+      "React",
+      "Express.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "OpenAI",
+      "Pinecone DB",
+      "Inngest",
+      "Better Auth",
+      "RAG",
+      "Docker",
+      "VPS",
+      "Nginx",
+      "GitHub Actions",
+      "CI/CD"
+    ],
+    "src": "project-image/gyanbookllm.png"
+  },
+  {
+    "id": 1,
     "name": "Personalised E-learning Recommendation System",
     "description": "This project is an learning platform designed to revolutionize the online education experience and make it more interactive and engaging. It provides personalized course recommendations by analyzing student performance, interests, and learning styles. By leveraging advanced algorithms and machine learning models, the system continuously adapts to the evolving needs of each learner, ensuring that every recommendation is both relevant and timely.",
     "live": "https://gyanx.maheshkunwar.dev/",
@@ -22,7 +48,7 @@
     "src": "project-image/e-RLS.png"
   },
   {
-    "id": 1,
+    "id": 1.1,
     "name": "AI Thumbnail Generator",
     "description": "This project is an AI powered thumbnail generator that creates custom thumbnails based on a user's prompt. It uses the OpenAI API to turn simple text instructions into polished and visually appealing images. The tool is designed to help creators save time, stay consistent with their visual style, and generate high quality thumbnails without needing design skills",
     "live": "https://thumblyai.maheshkunwar.dev/",
