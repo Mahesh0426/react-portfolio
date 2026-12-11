@@ -35,9 +35,11 @@ const buildSkillsContext = () => {
   const backend = tech[1]?.backend?.map((t) => t.name).join(", ") || "";
   const tools = tech[2]?.other?.map((t) => t.name).join(", ") || "";
   const learning = tech[3]?.learning?.map((t) => t.name).join(", ") || "";
+  const ai = tech[4]?.ai?.map((t) => t.name).join(", ") || "";
 
   return `**Frontend:** ${frontend}
-**Backend:** ${backend}
+**Backend & Data:** ${backend}
+**AI:** ${ai}
 **Tools & DevOps:** ${tools}
 **Currently Learning:** ${learning}`;
 };

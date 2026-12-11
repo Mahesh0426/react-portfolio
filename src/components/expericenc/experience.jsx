@@ -1,6 +1,7 @@
 import React from "react";
 import { assets } from "../../assets/asset";
-import { motion } from "framer-motion";
+import Section from "../Section";
+import { FaDownload } from "react-icons/fa";
 
 const Experience = () => {
   const workExp = [
@@ -22,95 +23,129 @@ const Experience = () => {
     },
   ];
 
-  return (
-    <div
-      id="experience"
-      className="max-w-7xl h-full mx-auto py-20 px-14 relative "
-    >
-      <motion.h2
-        initial={{ opacity: 0, x: -100 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-        viewport={{ once: true }}
-        className="text-4xl md:text-6xl font-serif font-bold tracking-tight pb-2 sm:pb-6 text-amber-200/[.98]"
-      >
-        Experience
-      </motion.h2>
+  const education = [
+    {
+      degree: "Master of Information Technology",
+      period: "2025 – Feb 2027 (expected)",
+      note: "Building an AI mentor chatbot for Launchpanion, a Melbourne-based startup.",
+    },
+    {
+      degree: "Bachelor of Information Technology",
+      period: "2022 – 2025",
+      note: "Built a Personalised Recommendation Learning Management System as a major project.",
+    },
+  ];
 
-      <motion.div
-        initial={false}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-        viewport={{ once: true }}
-        className="flex flex-col"
-      >
-        {workExp.map((experience, index) => (
-          <div
-            key={index}
-            className="flex flex-col shadow-md shadow-[#06092e41] p-5 rounded-md"
-          >
-            <div className="flex justify-between items-center text-white">
-              <div className="flex items-center gap-2 my-3">
-                <img
-                  src={experience.icon}
-                  alt=""
-                  width={40}
-                  className="rounded-full"
-                />
-                <p className="text-xl">{experience.companyName}</p>
+  const sections = (desc) =>
+    desc
+      .split("- ")
+      .map((t) => t.trim())
+      .filter(Boolean);
+
+  return (
+    <Section id="experience" number="02" title="Experience & Education">
+      {workExp.map((exp, i) => {
+        const [intro, ...rest] = sections(exp.description);
+        return (
+          <div key={i}>
+            <div className="flex flex-wrap justify-between items-start gap-3">
+              <div className="flex items-center gap-4">
+                <img src={exp.icon} alt="" width={56} className="rounded-full" />
+                <div>
+                  <p className="font-display text-xl">{exp.position}</p>
+                  <p className="text-sm text-muted">{exp.companyName}</p>
+                </div>
               </div>
-              <p className="text-lg text-blue-500">
-                {experience.startDate} - {experience.endDate}
+              <p className="text-sm text-muted">
+                {exp.startDate} – {exp.endDate}
               </p>
             </div>
-            <div>
-              <p className="text-3xl text-blue-500">{experience.position}</p>
-            </div>
-            <div className="py-5">
-              <h2 className="text-yellow-400 text-2xl mb-2">Overview:</h2>
-              <div className="text-white mb-4">
-                {experience.description.split("- ").map((section, index) => {
-                  if (section.trim().startsWith("Backend:")) {
-                    return (
-                      <p key={index}>
-                        <span className="text-yellow-400 text-2xl mb-2 block">
-                          Backend:
-                        </span>{" "}
-                        {section.replace("Backend:", "").trim()}
-                      </p>
-                    );
-                  } else if (section.trim().startsWith("Frontend:")) {
-                    return (
-                      <p key={index}>
-                        <span className="text-yellow-400 text-2xl mb-2 block">
-                          Frontend:
-                        </span>{" "}
-                        {section.replace("Frontend:", "").trim()}
-                      </p>
-                    );
-                  } else if (section.trim().startsWith("Others:")) {
-                    return (
-                      <p key={index}>
-                        <span className="text-yellow-400 text-2xl mb-2 block">
-                          Others:
-                        </span>{" "}
-                        {section.replace("Others:", "").trim()}
-                      </p>
-                    );
-                  } else {
-                    return (
-                      <p key={index} className="text-white">
-                        {section.trim()}
-                      </p>
-                    );
-                  }
-                })}
-              </div>
-            </div>
+            <p className="text-muted leading-relaxed mt-6">{intro}</p>
+            <dl className="mt-6 space-y-4">
+              {rest.map((section, j) => {
+                const [title, ...body] = section.split(":");
+                return (
+                  <div key={j} className="grid sm:grid-cols-[100px_1fr] gap-1 sm:gap-6">
+                    <dt className="text-sm font-medium text-accent">{title}</dt>
+                    <dd className="text-sm text-muted leading-relaxed">
+                      {body.join(":").trim()}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
           </div>
-        ))}
-      </motion.div>
-    </div>
+        );
+      })}
+
+      <div className="mt-12 pt-10 border-t border-line">
+        <div className="flex items-center gap-4 mb-6">
+          <img
+            src={assets.koiLogo}
+            alt="King's Own Institute"
+            width={56}
+            height={56}
+            className="rounded-full bg-white object-contain p-0.5 ring-1 ring-line"
+          />
+          <div>
+            <p className="font-display text-xl">King's Own Institute</p>
+            <p className="text-sm text-muted">Education</p>
+          </div>
+        </div>
+        <ul className="space-y-6">
+          {education.map((edu) => (
+            <li
+              key={edu.degree}
+              className="grid sm:grid-cols-[1fr_auto] gap-1 sm:gap-6 pl-5 border-l-2 border-line"
+            >
+              <div>
+                <p className="font-medium">{edu.degree}</p>
+                <p className="text-sm text-muted leading-relaxed mt-1">
+                  {edu.note}
+                </p>
+              </div>
+              <p className="text-sm text-muted sm:text-right">{edu.period}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-10 pt-10 border-t border-line">
+        <div className="flex items-center gap-4 mb-6">
+          <img
+            src={assets.dentedLogo}
+            alt="Dented Code Academy"
+            width={56}
+            height={56}
+            className="rounded-full bg-white object-contain ring-1 ring-line"
+          />
+          <div>
+            <p className="font-display text-xl">Dented Code Academy</p>
+            <p className="text-sm text-muted">Training</p>
+          </div>
+        </div>
+        <div className="grid sm:grid-cols-[1fr_auto] gap-1 sm:gap-6 pl-5 border-l-2 border-line">
+          <div>
+            <p className="font-medium">MERN Full-Stack Job-Ready Program</p>
+            <p className="text-sm text-muted leading-relaxed mt-1">
+              Intensive hands-on training in MongoDB, Express, React and Node.js,
+              building real-world full-stack projects.
+            </p>
+            <a
+              href="/Mern%20Certificate.pdf"
+              download="Mern Certificate.pdf"
+              className="btn-ghost mt-4 !py-2 !px-4 !text-sm"
+            >
+              Certificate <FaDownload size={12} />
+            </a>
+          </div>
+          <p className="text-sm text-muted sm:text-right">
+            Mar 2025 – Aug 2025
+            <br />6 months
+          </p>
+        </div>
+      </div>
+    </Section>
   );
 };
 

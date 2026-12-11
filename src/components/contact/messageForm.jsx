@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { motion } from "framer-motion";
 
 export const MessageForm = () => {
   const [senderName, setSenderName] = useState("");
@@ -51,51 +50,46 @@ export const MessageForm = () => {
   };
 
   return (
-    <motion.div
-      initial={false}
-      whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 1, ease: "easeOut" }}
-      viewport={{ once: true }}
-    >
+    <div>
       <form
         onSubmit={handleSubmit}
-        className="bg-gray-900 p-6 rounded-lg shadow-md w-full"
+        className="w-full"
       >
         <div className="mb-4">
-          <label className="block text-white mb-1">Your Name</label>
+          <label className="block text-sm text-muted mb-1.5">Your Name</label>
           <input
             type="text"
             value={senderName}
             onChange={(e) => setSenderName(e.target.value)}
-            className="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 text-white"
+            className="w-full p-3 rounded-lg bg-card border border-line focus:outline-none focus:border-ink text-sm"
           />
         </div>
         <div className="mb-4">
-          <label className="block text-white mb-1">Your Email</label>
+          <label className="block text-sm text-muted mb-1.5">Your Email</label>
           <input
             type="email"
             value={senderEmail}
             onChange={(e) => setSenderEmail(e.target.value)}
-            className="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 text-white"
+            className="w-full p-3 rounded-lg bg-card border border-line focus:outline-none focus:border-ink text-sm"
           />
         </div>
         <div className="mb-4">
-          <label className="block text-white mb-1">Your Message</label>
+          <label className="block text-sm text-muted mb-1.5">Your Message</label>
           <textarea
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             rows="5"
-            className="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 text-white"
+            className="w-full p-3 rounded-lg bg-card border border-line focus:outline-none focus:border-ink text-sm"
           ></textarea>
         </div>
         <button
           type="submit"
-          className="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg transition duration-300"
+          className="btn-primary w-full justify-center"
         >
           Send Message
         </button>
         <ToastContainer />
       </form>
-    </motion.div>
+    </div>
   );
 };

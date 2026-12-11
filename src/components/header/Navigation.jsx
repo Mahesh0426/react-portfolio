@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 
-import "./header.css";
 import Hamburger from "../animations/Hamburger";
 import NavItem from "../animations/NavItem";
 
@@ -19,21 +18,22 @@ function Navigation() {
     { href: "home", label: "Home" },
     { href: "about", label: "About" },
     { href: "experience", label: "Work" },
+    { href: "certificates", label: "Certs" },
     { href: "skills", label: "Skills" },
     { href: "projects", label: "Projects" },
+    { href: "blog", label: "Blog" },
     { href: "contact", label: "Contact" },
-    { href: "blog", label: "My Blogs" },
   ];
 
   return (
-    <div className="relative items-center flex">
+    <div className="relative items-center flex max-sm:w-6 max-sm:h-6">
       {/* Hamburger Icon */}
       <Hamburger isOpen={isNavOpen} toggleMenu={toggleMenu} />
 
       {/* Navigation Items */}
       <ul
-        className={` flex justify-center gap-x-8 max-md:gap-x-5 max-sm:gap-y-10 max-sm:bg-slate-700 max-sm:fixed max-sm:flex-col max-sm:h-screen max-sm:top-0 max-sm:items-center max-sm:w-4/6 max-sm:z-20 ${
-          isNavOpen ? "right-0" : "-right-full"
+        className={`flex justify-center gap-x-7 max-md:gap-x-4 max-sm:bg-paper max-sm:border-l max-sm:border-line max-sm:fixed max-sm:flex-col max-sm:h-screen max-sm:top-0 max-sm:items-center max-sm:justify-center max-sm:gap-y-8 max-sm:w-4/6 max-sm:z-20 ${
+          isNavOpen ? "right-0" : "max-sm:-right-full"
         }`}
       >
         {navItems.map((item) => (

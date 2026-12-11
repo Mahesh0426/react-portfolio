@@ -11,7 +11,7 @@ const TypingIndicator = ({ chatbotIcon }) => {
       <img
         src={chatbotIcon}
         alt="Bot"
-        className="w-7 h-7 rounded-full object-cover border border-amber-500/50 flex-shrink-0"
+        className="w-7 h-7 rounded-full object-cover border border-orange-500/50 flex-shrink-0"
       />
       <div className="px-4 py-3 rounded-2xl bg-slate-700/80 text-slate-200 rounded-bl-sm border border-slate-600/30 overflow-hidden">
         <div className="flex space-x-1.5 items-center">

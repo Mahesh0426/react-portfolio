@@ -4,8 +4,15 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./src/assets/mySvg.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
-  </head>
+    <script>
+      (function () {
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.classList.toggle("dark", t === "dark");
+      })();
+    </script>
+    <title>Mahesh Kunwar – Full-Stack Developer</title>
+      </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

@@ -1,132 +1,54 @@
 import React from "react";
-import "./home.css";
-import "../body.css";
-import "animate.css";
-import {
-  AnimatedLetters,
-  useAnimatedLetters,
-} from "../../animations/AnimatedLetter";
-import TypeAnimation from "../../animations/TypeAnimation";
 import { FaDownload } from "react-icons/fa";
 import hero from "../../../assets/profilePicture.jpg";
 import { motion } from "framer-motion";
 
 const Home = () => {
-  // custom hook for animatted letters
-  const { letterClass, isHovering, handleMouseEnter, handleMouseLeave } =
-    useAnimatedLetters();
-
-  // Name and Job Title
-  const nameArray = [
-    " ",
-    "M",
-    "a",
-    "h",
-    "e",
-    "s",
-    "h",
-    "",
-    "K",
-    "u",
-    "n",
-    "w",
-    "a",
-    "r",
-  ];
-  const HiArray = ["H", "i", "👋", ","];
-  const IM = ["I", "'", "m"];
-  const JobArr = [
-    "S",
-    "o",
-    "f",
-    "t",
-    "w",
-    "a",
-    "r",
-    "e",
-    "",
-    "D",
-    "e",
-    "v",
-    "e",
-    "l",
-    "o",
-    "p",
-    "e",
-    "r",
-  ];
-
   return (
-    <div
+    <div className="hero-glow">
+    <section
       id="home"
-      className="relative mt-[14vh] max-w-6xl h-full mx-auto flex justify-between max-md:justify-center gap-3 items-center my-5 py-20 max-md:pb-0 px-8 max-md:gap-8 max-md:flex-wrap"
+      className="max-w-5xl mx-auto px-6 pt-28 sm:pt-36 pb-16 sm:pb-24 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_288px] gap-8 md:gap-12 items-center"
     >
-      <div className="p-12 max-sm:p-3 flex flex-col items-start gap-4">
-        <h1 className="font-extrabold text-5xl max-lg:text-4xl max-sm:text-4xl mb-3 leading-snug text-white opacity-90 relative">
-          <AnimatedLetters
-            letterClass={letterClass}
-            strArray={HiArray}
-            idx={5}
-            isHovering={isHovering}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          />
-          <br />
-          <AnimatedLetters
-            letterClass={letterClass}
-            strArray={IM}
-            idx={8}
-            isHovering={isHovering}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          />
-          <AnimatedLetters
-            letterClass={letterClass}
-            strArray={nameArray}
-            idx={11}
-            isHovering={isHovering}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          />
-          <br />
-          <span className="pb-2   text-amber-400 ">
-            <AnimatedLetters
-              letterClass={letterClass}
-              strArray={JobArr}
-              idx={17}
-              isHovering={isHovering}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            />
-          </span>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+        className="max-md:order-2 min-w-0"
+      >
+        <p className="text-sm text-accent font-medium mb-4 max-md:text-center">
+          Hi, I'm Mahesh Kunwar
+        </p>
+        <h1 className="font-display text-4xl sm:text-6xl font-medium leading-[1.1] max-md:text-center">
+          I build thoughtful software for <span className="text-gradient">the web.</span>
         </h1>
-        <h1 className="text-8xl">
-          {" "}
-          {/* Adjust the size as needed */}
-          <TypeAnimation />
-        </h1>
-        <a
-          href="/mahesh_Kunwar_resume.pdf"
-          className="  btn-home border bg-blue-500 border-blue-700 px-3 py-2 rounded-2xl text-white-500 opacity-90
-            hover:bg-blue-500 hover:text-white duration-300 active:scale-90"
-          download
-        >
-          <button className="flex justify-center items-center gap-2 cursor-pointer">
-            download Resume <FaDownload />
-          </button>
-        </a>
-      </div>
-
-      {/* <ProfilePictureUpDown /> */}
-      <div className="p-10 relative max-sm:p-2 max-sm:mt-12 flex justify-center items-center ">
-        <div className="relative w-80 h-80 rounded-full bg-slate-900 flex items-center justify-center shadow-lg overflow-hidden">
-          <img
-            className="w-full h-full object-cover object-top rounded-full shadow-xl"
-            src={hero}
-            alt="Hero"
-          />
+        <p className="mt-5 text-base sm:text-lg text-muted leading-relaxed max-w-xl max-md:text-center max-md:mx-auto">
+          Full-stack developer working with React, Node and TypeScript, with a
+          growing focus on GenAI products. Based in Sydney.
+        </p>
+        <div className="flex flex-wrap gap-3 mt-8 max-md:justify-center">
+          <a href="#projects" className="btn-primary">
+            See my work
+          </a>
+          <a href="/mahesh_Kunwar_resume.pdf" download className="btn-ghost">
+            Resume <FaDownload size={12} />
+          </a>
         </div>
-      </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
+        className="max-md:order-1 max-md:flex max-md:justify-center"
+      >
+        <img
+          src={hero}
+          alt="Mahesh Kunwar"
+          className="w-72 h-72 max-md:w-40 max-md:h-40 object-cover rounded-full ring-1 ring-line"
+        />
+      </motion.div>
+    </section>
     </div>
   );
 };

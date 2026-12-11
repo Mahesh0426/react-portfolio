@@ -67,7 +67,7 @@ function ChatBot() {
               href={part}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-amber-400 underline underline-offset-2 hover:text-amber-300 break-all"
+              className="text-orange-400 underline underline-offset-2 hover:text-orange-400 break-all"
             >
               {part}
             </a>
@@ -266,12 +266,12 @@ function ChatBot() {
                   <img
                     src={chatbotIcon}
                     alt="Bot"
-                    className="w-8 h-8 bg-slate-700 rounded-full p-1 border border-amber-500/50"
+                    className="w-8 h-8 bg-slate-700 rounded-full p-1 border border-orange-500/50"
                   />
                   <span className="absolute -bottom-0.5 -right-0.5 block w-2.5 h-2.5 rounded-full bg-green-500 border border-slate-800"></span>
                 </div>
                 <div>
-                  <p className="text-amber-200 font-semibold text-sm">
+                  <p className="text-orange-200 font-semibold text-sm">
                     Mahesh AI Assistant
                   </p>
                   <p className="text-green-400 text-xs">Online</p>
@@ -303,7 +303,7 @@ function ChatBot() {
                     <img
                       src={chatbotIcon}
                       alt="Bot"
-                      className="w-7 h-7 rounded-full object-cover border border-amber-500/50 flex-shrink-0"
+                      className="w-7 h-7 rounded-full object-cover border border-orange-500/50 flex-shrink-0"
                     />
                   )}
 
@@ -313,7 +313,7 @@ function ChatBot() {
                     <div
                       className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${
                         msg.type === "user"
-                          ? "bg-blue-600 text-white rounded-br-sm"
+                          ? "bg-orange-400 text-zinc-900 rounded-br-sm"
                           : "bg-slate-700/80 text-slate-200 rounded-bl-sm border border-slate-600/30"
                       }`}
                     >
@@ -340,19 +340,19 @@ function ChatBot() {
                 {/* Mic Button - positioned on the right */}
                 <button
                   onClick={toggleRecording}
-                  className="p-2 text-slate-400 hover:text-amber-400 transition-colors"
+                  className="p-2 text-slate-400 hover:text-orange-400 transition-colors"
                   title={isRecording ? "Stop speaking" : "click to `Speak"}
                 >
                   {isRecording ? (
                     <div className="relative flex items-center justify-center">
-                      <FaMicrophone className="w-4 h-4 text-amber-400 animate-pulse" />
-                      <span className="absolute w-6 h-6 rounded-full border border-amber-400 opacity-50 animate-ping" />
+                      <FaMicrophone className="w-4 h-4 text-orange-400 animate-pulse" />
+                      <span className="absolute w-6 h-6 rounded-full border border-orange-400 opacity-50 animate-ping" />
                     </div>
                   ) : (
                     <FaMicrophone className="w-4 h-4" />
                   )}
                 </button>
-                <div className="flex-1 w-full flex items-center gap-2 bg-slate-700/40 border border-slate-600/40 rounded-2xl px-2 py-1.5 focus-within:border-amber-500/40 focus-within:shadow-[0_0_12px_rgba(245,158,11,0.08)] transition-all duration-300">
+                <div className="flex-1 w-full flex items-center gap-2 bg-slate-700/40 border border-slate-600/40 rounded-2xl px-2 py-1.5 focus-within:border-orange-500/40 focus-within:shadow-[0_0_12px_rgba(167,139,250,0.08)] transition-all duration-300">
                   {/* Input field */}
                   <input
                     type="text"
@@ -371,7 +371,7 @@ function ChatBot() {
                     disabled={!inputValue.trim()}
                     className={`p-2 rounded-xl transition-all duration-200 active:scale-90 cursor-pointer flex-shrink-0 ${
                       inputValue.trim()
-                        ? "bg-gradient-to-r from-amber-500 to-amber-600 text-slate-900 shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5"
+                        ? "bg-gradient-to-r from-orange-500 to-red-500 text-slate-900 shadow-md shadow-orange-500/20 hover:shadow-lg hover:shadow-orange-500/30 hover:-translate-y-0.5"
                         : "bg-slate-600/50 text-slate-500 cursor-not-allowed"
                     }`}
                   >
@@ -384,7 +384,7 @@ function ChatBot() {
               <div className="text-center pb-2">
                 <span className="text-[10px] text-slate-600 tracking-wide">
                   Powered by{" "}
-                  <span className="text-amber-500/60 font-medium">Mahesh</span>{" "}
+                  <span className="text-orange-500/60 font-medium">Mahesh</span>{" "}
                   ✦
                 </span>
               </div>
@@ -401,10 +401,10 @@ function ChatBot() {
         >
           <div className="relative">
             {/* Pulsing glow ring */}
-            <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-amber-400 opacity-30 blur-sm animate-pulse group-hover:opacity-60 transition-opacity duration-300"></div>
+            <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-orange-400 via-orange-500 to-orange-400 opacity-30 blur-sm animate-pulse group-hover:opacity-60 transition-opacity duration-300"></div>
 
             {/* Chat bot icon container */}
-            <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-slate-900 to-slate-700 border-2 border-amber-500/70 shadow-lg shadow-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-slate-900 to-slate-700 border-2 border-orange-500/70 shadow-lg shadow-orange-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
               <img
                 src="/chatbot-icon.svg"
                 alt="Chat Bot"

@@ -1,29 +1,19 @@
 import React from "react";
-import "animate.css";
+import Section from "../Section";
 import ContactInfo from "./ContactInfo";
 import { MessageForm } from "./messageForm";
-import { motion } from "framer-motion";
 
 function Contact() {
   return (
-    <div
-      id="contact"
-      className="max-w-6xl mx-auto py-20 px-6 h-full relative text-white"
-    >
-      <motion.h2
-        initial={false}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-        viewport={{ once: true }}
-        className="text-4xl md:text-6xl font-serif font-bold tracking-tight pb-2 sm:pb-6 text-amber-200/[.98]"
-      >
-        Get In Touch
-      </motion.h2>
-      <div className="grid md:grid-cols-2 gap-12 items-center">
+    <Section id="contact" number="07" title="Contact">
+      <p className="font-display text-3xl sm:text-4xl leading-tight mb-10">
+        Have a project in mind? Let’s talk.
+      </p>
+      <div className="grid md:grid-cols-2 gap-10 items-start">
         <ContactInfo />
         <MessageForm />
       </div>
-    </div>
+    </Section>
   );
 }
 

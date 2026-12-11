@@ -3,38 +3,35 @@
     "frontend": [
       {
         "id": 0,
-        "name": "HTML",
-        "image": "/tech/html-5-svgrepo-com.svg"
+        "name": "HTML"
       },
       {
         "id": 1,
-        "name": "CSS",
-        "image": "/tech/css-3-svgrepo-com.svg"
+        "name": "CSS"
       },
       {
         "id": 2,
-        "name": "Javascript",
-        "image": "/tech/js-svgrepo-com.svg"
+        "name": "JavaScript"
       },
       {
         "id": 3,
-        "name": "Typescript",
-        "image": "/tech/typescript.svg"
+        "name": "TypeScript"
       },
       {
         "id": 4,
-        "name": "React",
-        "image": "/tech/react-svgrepo-com.svg"
+        "name": "React"
       },
       {
         "id": 5,
-        "name": "Tailwind",
-        "image": "/tech/tailwind-svgrepo-com.svg"
+        "name": "Next.js"
       },
       {
         "id": 6,
-        "name": "Next.js",
-        "image": "/tech/nextJS.svg"
+        "name": "Tailwind CSS"
+      },
+      {
+        "id": 7,
+        "name": "shadcn/ui"
       }
     ]
   },
@@ -42,34 +39,31 @@
     "backend": [
       {
         "id": 0,
-        "name": "Node.js",
-        "image": "/tech/node-js-svgrepo-com.svg"
+        "name": "Node.js"
       },
       {
         "id": 1,
-        "name": "Express.js",
-        "image": "/tech/Express.svg"
+        "name": "Express"
       },
       {
         "id": 2,
-        "name": "SQL",
-        "image": "/tech/sql.svg"
+        "name": "Python"
       },
       {
         "id": 3,
-        "name": "Pyhton",
-        "image": "/tech/python.svg"
+        "name": "MongoDB"
       },
-
+      {
+        "id": 4,
+        "name": "PostgreSQL"
+      },
       {
         "id": 5,
-        "name": "Stripe",
-        "image": "/tech/stripe.svg"
+        "name": "Prisma"
       },
       {
         "id": 6,
-        "name": "MongoDB",
-        "image": "/tech/mongoDB.svg"
+        "name": "Socket.io"
       }
     ]
   },
@@ -77,39 +71,27 @@
     "other": [
       {
         "id": 0,
-        "name": "Github",
-        "image": "/tech/github.svg"
+        "name": "Docker"
       },
       {
         "id": 1,
-        "name": "npm",
-        "image": "/tech/npm-svgrepo-com.svg"
+        "name": "Nginx"
       },
-
       {
         "id": 2,
-        "name": "yarn",
-        "image": "/tech/yarn.svg"
+        "name": "GitHub Actions"
       },
       {
         "id": 3,
-        "name": "AWS",
-        "image": "/tech/aws.svg"
+        "name": "AWS"
       },
       {
         "id": 4,
-        "name": "JWT",
-        "image": "/tech/jwt.svg"
+        "name": "Git"
       },
       {
         "id": 5,
-        "name": "Trello",
-        "image": "/tech/trello.svg"
-      },
-      {
-        "id": 6,
-        "name": "Vite",
-        "image": "/tech/vite.svg"
+        "name": "Vite"
       }
     ]
   },
@@ -117,34 +99,43 @@
     "learning": [
       {
         "id": 0,
-        "name": "Docker",
-        "image": "/tech/docker.svg"
+        "name": "Kubernetes"
       },
       {
         "id": 1,
-        "name": "kubernetes",
-        "image": "/tech/k8.svg"
+        "name": "AI agents"
+      }
+    ]
+  },
+  {
+    "ai": [
+      {
+        "id": 0,
+        "name": "OpenAI API"
       },
-
+      {
+        "id": 1,
+        "name": "Gemini API"
+      },
       {
         "id": 2,
-        "name": "Generative AI",
-        "image": "/tech/genAi.svg"
+        "name": "Vercel AI SDK"
       },
       {
         "id": 3,
-        "name": "AI agents",
-        "image": "/tech/aws.svg"
+        "name": "LangChain"
       },
       {
         "id": 4,
-        "name": "Rag",
-        "image": "/tech/jwt.svg"
+        "name": "LangGraph"
       },
       {
         "id": 5,
-        "name": "Nginx",
-        "image": "/tech/nginx.svg"
+        "name": "RAG"
+      },
+      {
+        "id": 6,
+        "name": "Vector DB (Pinecone)"
       }
     ]
   }
