@@ -2,12 +2,20 @@ import OpenAI from "openai";
 import projects from "../../assets/projects.json";
 import tech from "../../assets/tech.json";
 
-const openai = new OpenAI({
-  apiKey: import.meta.env.VITE_GROQ_API_KEY,
-  baseURL: "https://api.groq.com/openai/v1",
-
-  dangerouslyAllowBrowser: true,
-});
+// Primary key first; fallback key is used if the primary fails or is rate-limited
+const clients = [
+  import.meta.env.VITE_GROQ_API_KEY,
+  import.meta.env.VITE_GROQ_API_KEY_FALLBACK,
+]
+  .filter(Boolean)
+  .map(
+    (apiKey) =>
+      new OpenAI({
+        apiKey,
+        baseURL: "https://api.groq.com/openai/v1",
+        dangerouslyAllowBrowser: true,
+      }),
+  );
 
 // Dynamically build project list from projects.json
 const buildProjectsContext = () => {
@@ -119,20 +127,35 @@ export const getResponseStream = async (conversationHistory, onChunk) => {
     ? conversationHistory
     : [{ role: "user", content: conversationHistory }];
 
-  const stream = await openai.chat.completions.create({
-    model: "openai/gpt-oss-20b",
-    messages: [
-      { role: "system", content: systemPromptMahesh },
-      ...historyMessages,
-    ],
-    stream: true,
-  });
+  const messages = [
+    { role: "system", content: systemPromptMahesh },
+    ...historyMessages,
+  ];
 
-  let fullText = "";
-  for await (const chunk of stream) {
-    const delta = chunk.choices[0]?.delta?.content || "";
-    fullText += delta;
-    onChunk(fullText);
+  let lastError;
+  for (const client of clients) {
+    let fullText = "";
+    try {
+      const stream = await client.chat.completions.create({
+        model: "openai/gpt-oss-20b",
+        messages,
+        stream: true,
+      });
+
+      for await (const chunk of stream) {
+        const delta = chunk.choices[0]?.delta?.content || "";
+        fullText += delta;
+        onChunk(fullText);
+      }
+      return fullText;
+    } catch (error) {
+      lastError = error;
+      // Don't switch keys if a partial response was already shown
+      if (fullText) throw error;
+      console.warn(
+        `Groq request failed (status ${error?.status ?? "unknown"}), trying fallback key if available.`,
+      );
+    }
   }
-  return fullText;
+  throw lastError ?? new Error("No Groq API key configured");
 };
